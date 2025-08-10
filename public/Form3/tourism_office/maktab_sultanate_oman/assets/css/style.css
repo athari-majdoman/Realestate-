@@ -1,0 +1,22 @@
+
+body {
+  font-family: 'Tahoma', sans-serif;
+}
+.hero {
+  background: url('../images/hero.jpg') no-repeat center center/cover;
+  height: 70vh;
+  color: white;
+}
+.navbar, footer {
+  background-color: #B20000; /* Red */
+}
+.btn-primary, .btn-danger {
+  background-color: #B20000;
+  border: none;
+}
+.btn-primary:hover, .btn-danger:hover {
+  background-color: #8C0000;
+}
+footer {
+  color: #FFD700; /* Gold */
+}

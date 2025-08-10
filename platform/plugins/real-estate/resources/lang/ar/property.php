@@ -1,0 +1,52 @@
+<?php
+
+return [
+    'name' => 'العقارات',
+    'properties' => 'العقارات',
+    'create' => 'عقار جديد',
+    'edit' => 'تعديل العقار',
+    'form' => [
+        'main_info' => 'معلومات عامة',
+        'basic_info' => 'معلومات أساسية',
+        'name' => 'العنوان',
+        'type' => 'النوع',
+        'images' => 'الصور',
+        'location' => 'الموقع',
+        'number_bedroom' => 'عدد غرف النوم',
+        'number_bathroom' => 'عدد الحمامات',
+        'number_floor' => 'عدد الطوابق',
+        'square' => 'المساحة :unit',
+        'price' => 'السعر',
+        'features' => 'المميزات',
+        'project' => 'المشروع',
+        'date' => 'معلومات التاريخ',
+        'currency' => 'العملة',
+        'city' => 'المدينة',
+        'period' => 'الفترة',
+    ],
+    'statuses' => [
+        'not_available' => 'غير متاح',
+        'pre_sale' => 'قبل البيع',
+        'selling' => 'معروض للبيع',
+        'sold' => 'تم البيع',
+        'renting' => 'للإيجار',
+        'rented' => 'تم التأجير',
+        'building' => 'قيد الإنشاء',
+    ],
+    'types' => [
+        'sale' => 'للبيع',
+        'rent' => 'للإيجار',
+    ],
+    'periods' => [
+        'day' => 'يومي',
+        'week' => 'أسبوعي',
+        'month' => 'شهري',
+        'year' => 'سنوي',
+    ],
+    'moderation_status' => 'حالة الاعتدال',
+    'moderation-statuses' => [
+        'pending' => 'قيد الانتظار',
+        'approved' => 'تمت الموافقة',
+        'rejected' => 'مرفوض',
+    ],
+];

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<title>نموذج طلب التقديم على وظيفة – قبل إرسال السيرة الذاتية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    direction: rtl;
+    background-color: #f7f7f7;
+    margin: 0; padding: 20px;
+  }
+  .container {
+    max-width: 700px;
+    background: #fff;
+    margin: auto;
+    padding: 30px 40px 40px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+  }
+  .logo {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .logo img {
+    max-width: 160px;
+    height: auto;
+  }
+  h3, h4 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .step {
+    display: none;
+  }
+  .step.active {
+    display: block;
+  }
+  label {
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea,
+  input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    font-family: 'Cairo', sans-serif;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+  .buttons {
+    text-align: center;
+    margin-top: 20px;
+  }
+  button {
+    background-color: #007BFF;
+    color: #fff;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0 8px;
+    transition: background-color 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  button[disabled] {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="logo.png" alt="Company Logo" />
+    </div>
+
+    <h3>📄 نموذج طلب التقديم على وظيفة – خطوة بخطوة</h3>
+
+    <form id="jobApplicationForm" action="submit-job-application.php" method="POST" enctype="multipart/form-data" novalidate>
+      
+      <!-- Step 1 -->
+      <div class="step active">
+        <label>1️⃣ الوظيفة المتقدم لها | Position Applied For:</label>
+        <select name="position" required>
+          <option value="">-- اختر الوظيفة / Select Position --</option>
+          <option>الرئيس التنفيذي – CEO</option>
+          <option>رئيس التطوير المؤسسي والحوكمة – Chief of Institutional Development & Governance</option>
+         <option>الرئيس التنفيذي مالي – Chief Financial Officer (CFO)</option>
+
+
+          <option>رئيس تطوير الأعمال والشراكات – Head of Business Development & Partnerships</option>
+          <option>مسؤول العقود والاتفاقيات القانونية – Legal Agreements Officer</option>
+          <option>مدير التسويق – Marketing Director</option>
+          <option>مدير خدمة العملاء – Customer Experience Manager</option>
+          <option>مدير الحملات والعلامة التجارية – Campaigns & Brand Manager</option>
+          <option>أخصائي أنظمة إدارة علاقات العملاء وتخطيط موارد المؤسسات – CRM & ERP Specialist</option>
+          <option>مدير الموارد البشرية – HR Director</option>
+          <option>اختصاصي توظيف وتدريب – Recruitment & Training Specialist</option>
+          <option>مسؤول التجهيزات الفنية والصيانة – Facilities & Technical Services Officer</option>
+          <option>مدير إقليمي (صحار) – Regional Director (Sohar)</option>
+          <option>مدير إقليمي (صلالة) – Regional Director (Salalah)</option>
+          <option>منسق إداري وفني (صحار) – Admin & Technical Coordinator (Sohar)</option>
+         <option>منسق إداري وفني (صلالة) – Admin & Technical Coordinator (Salalah)</option>
+<option>مدير مشروع – Project Manager</option>
+
+          <option>الرئيس التنفيذي للعمليات – Chief Operating Officer</option>
+
+        </select>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step">
+        <h4>2️⃣ البيانات الشخصية | Personal Information:</h4>
+        <label>الاسم الكامل | Full Name:</label>
+        <input type="text" name="full_name" required>
+
+        <label>رقم الهاتف | Phone Number:</label>
+        <input type="tel" name="phone" pattern="[0-9]+" required placeholder="أرقام فقط | Numbers only">
+
+        <label>البريد الإلكتروني | Email Address:</label>
+        <input type="email" name="email" required>
+
+        <label>عنوان الاقامة الحالي | Current residence address:</label>
+        <input type="text" name="city" required>
+
+        <label>الجنسية | Nationality:</label>
+        <input type="text" name="nationality" required>
+
+        <label>سنوات الخبرة | Years of Experience:</label>
+        <input type="number" name="experience_years" min="0" required>
+        
+        <label>الراتب المتوقع (اختياري) | Expected Salary (Optional):</label>
+        <input type="text" name="expected_salary">
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step">
+        <h4>3️⃣ الخبرات العملية الرئيسية | Relevant Professional Experience:</h4>
+        <textarea name="experience" placeholder="Please list 3 to 5 job-related achievements" required></textarea>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step">
+        <h4>4️⃣ الشهادات والمؤهلات | Qualifications & Certifications:</h4>
+        <label>المؤهل الأكاديمي | Academic Degree:</label>
+        <input type="text" name="degree" required>
+
+        <label>التخصص | Major:</label>
+        <input type="text" name="major" required>
+
+        <label>الشهادات المهنية (إن وجدت) | Professional Certificates (if any):</label>
+        <input type="text" name="certificates">
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step">
+        <h4>5️⃣ المهارات التقنية والبرامج | Technical Skills & Software Proficiency:</h4>
+        <textarea name="skills" placeholder="- Skill 1&#10;- Skill 2&#10;- Skill 3" required></textarea>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step">
+        <h4>6️⃣ اللغات | Languages:</h4>
+        <label>العربية | Arabic</label>
+        <select name="arabic_level" required>
+          <option value="">اختر المستوى | Select Level</option>
+          <option>ممتاز | Excellent</option>
+          <option>جيد جدًا | Very Good</option>
+          <option>جيد | Good</option>
+        </select>
+
+        <label>الإنجليزية | English</label>
+        <select name="english_level" required>
+          <option value="">اختر المستوى | Select Level</option>
+          <option>ممتاز | Excellent</option>
+          <option>جيد جدًا | Very Good</option>
+          <option>جيد | Good</option>
+        </select>
+
+        <label>
+          <input type="checkbox" id="otherLangCheckbox">
+          لغات أخرى (حددها) | Other Languages (Specify)
+        </label>
+        <label>اسم اللغة | Language Name:</label>
+        <input type="text" name="other_language_name" id="other_language_name" placeholder="مثلاً: الفرنسية | e.g. French" disabled>
+        <label>المستوى | Level:</label>
+        <select name="other_language_level" id="other_language_level" disabled>
+          <option value="">اختر المستوى | Select Level</option>
+          <option>ممتاز | Excellent</option>
+          <option>جيد جدًا | Very Good</option>
+          <option>جيد | Good</option>
+        </select>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step">
+        <h4>7️⃣ لماذا ترى نفسك مناسبًا لهذه الوظيفة؟ | Why are you a strong fit?</h4>
+        <textarea name="why_fit" maxlength="500" placeholder="Write in max 5 lines" required></textarea>
+      </div>
+
+   <!-- Step 8 -->
+<div class="step">
+  <h4>8. رابط السيرة الذاتية أو ملف LinkedIn (إن وجد) | CV Link or LinkedIn Profile (if available):</h4>
+  <input type="url" name="cv_link" placeholder="https://..." pattern="https?://.+" title="الرجاء كتابة رابط يبدأ بـ http:// أو https://">
+
+  <h4 style="margin-top:20px;">تحميل السيرة الذاتية (Word أو PDF، اختياري، حتى 5 ميغابايت):</h4>
+  <input type="file" name="cv_file" id="cv_file" accept=".pdf,.doc,.docx" onchange="validateFileSize(this)">
+</div>
+
+
+
+      <div class="buttons">
+        <button type="button" id="prevBtn" onclick="nextPrev(-1)" disabled>السابق | Previous</button>
+        <button type="button" id="nextBtn" onclick="nextPrev(1)">التالي | Next</button>
+      </div>
+    </form>
+  </div>
+
+<script>
+  const form = document.getElementById('jobApplicationForm');
+  let currentStep = 0;
+  const steps = document.querySelectorAll('.step');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function showStep(n) {
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === n);
+    });
+    prevBtn.disabled = (n === 0);
+    nextBtn.textContent = (n === steps.length - 1) ? 'إرسال | Submit' : 'التالي | Next';
+  }
+
+  function validateStep(n) {
+    const inputs = steps[n].querySelectorAll('input, select, textarea');
+    for (const input of inputs) {
+      if (!input.disabled && !input.checkValidity()) {
+        input.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function nextPrev(n) {
+    if (n === 1 && !validateStep(currentStep)) return;
+    currentStep += n;
+    if (currentStep >= steps.length) {
+      form.submit();
+      return;
+    }
+    showStep(currentStep);
+  }
+
+  showStep(currentStep);
+
+  // Enable/disable other language inputs based on checkbox
+  const checkbox = document.getElementById('otherLangCheckbox');
+  const langNameInput = document.getElementById('other_language_name');
+  const langLevelSelect = document.getElementById('other_language_level');
+
+  checkbox.addEventListener('change', () => {
+    if (checkbox.checked) {
+      langNameInput.disabled = false;
+      langNameInput.required = true;
+
+      langLevelSelect.disabled = false;
+      langLevelSelect.required = true;
+    } else {
+      langNameInput.disabled = true;
+      langNameInput.required = false;
+      langNameInput.value = '';
+
+      langLevelSelect.disabled = true;
+      langLevelSelect.required = false;
+      langLevelSelect.value = '';
+    }
+  });
+</script>
+</body>
+</html>

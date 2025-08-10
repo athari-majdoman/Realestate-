@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>نموذج طلب التقديم على وظيفة – قبل إرسال السيرة الذاتية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+body {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  direction: rtl;
+  background-color: #002f4b; /* Dark blue background like banner */
+  color: #000; /* Make text white for contrast */
+  margin: 0;
+  padding: 20px;
+}
+
+
+
+/* Container */
+.container {
+  max-width: 700px;
+  background: #fff;
+  margin: auto;
+  padding: 30px 40px 40px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Logo */
+.logo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.logo img {
+  max-width: 160px;
+  height: auto;
+}
+
+/* Headings */
+h3, h4 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(18px, 4vw, 32px); /* Responsive heading size */
+}
+
+/* Steps */
+.step {
+  display: none;
+}
+.step.active {
+  display: block;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-top: 12px;
+  display: block;
+  font-size: clamp(14px, 2.5vw, 18px); /* Responsive label size */
+}
+
+/* Inputs & textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="url"],
+select,
+textarea,
+input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: clamp(14px, 1.2vw, 16px);
+  transition: border-color 0.3s ease;
+  display: block;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Buttons */
+.buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+button {
+  background-color: #007BFF;
+  color: #fff;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 0 8px;
+  transition: background-color 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Popup modal styles */
+#jobModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  direction: rtl;
+  color: #222;
+  padding: 15px; /* For small screens */
+}
+
+#jobModal.active {
+  display: flex;
+}
+
+#jobModal > div {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  overflow-y: auto;
+  max-height: 80vh;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222;
+  box-sizing: border-box;
+  text-align: right;
+}
+
+/* Close button in popup */
+#closeJobModal {
+  display: block;
+  margin: 30px auto 0;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+  font-size: 1.125rem;
+  transition: background-color 0.3s ease;
+  width: fit-content;
+}
+
+#closeJobModal:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive typography and form scaling */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+  h3, h4 {
+    font-size: 1.3rem;
+  }
+  label {
+    font-size: 0.95rem;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea,
+  input[type="file"] {
+    font-size: 0.95rem;
+  }
+  button {
+    font-size: 0.95rem;
+    padding: 9px 20px;
+  }
+  #jobModal > div {
+    padding: 25px 30px;
+    font-size: 0.95rem;
+  }
+  #closeJobModal {
+    font-size: 1rem;
+    padding: 10px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  h3, h4 {
+    font-size: 1.1rem;
+  }
+  label {
+    font-size: 0.9rem;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea,
+  input[type="file"] {
+    font-size: 0.9rem;
+  }
+  button {
+    font-size: 0.9rem;
+    padding: 8px 18px;
+  }
+  #jobModal > div {
+    padding: 20px 25px;
+    font-size: 0.9rem;
+  }
+  #closeJobModal {
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+}
+
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="logo.png" alt="Company Logo" />
+    </div>
+
+    <h4>📄 نموذج طلب التقديم على وظيفة – خطوة بخطوة | Job Application Form – Step by Step</h4> 
+
+    <form id="jobApplicationForm" action="submit-job-application.php" method="POST" enctype="multipart/form-data" novalidate>
+      
+      <!-- Step 1 -->
+      <div class="step active">
+        <label for="positionSelect">1️⃣ الوظيفة المتقدم لها | Position Applied For:</label>
+<select id="positionSelect" name="position" required>
+  <option value="">-- اختر الوظيفة / Select Position --</option>
+  <option value="مدير إدارة مركز تجاري - Commercial Center Manager">مدير إدارة مركز تجاري - Commercial Center Manager</option>
+    <option value="مدير التسويق والفعاليات - Marketing & Events Manager">مدير التسويق والفعاليات - Marketing & Events Manager</option>
+  <option value="منسق إداري - Administrative Coordinator">منسق إداري - Administrative Coordinator</option>
+  <option value="مدير المرافق العامة - Facilities Manager">مدير المرافق العامة - Facilities Manager</option>
+</select>
+
+</select>
+
+
+
+      </div>
+
+            <!-- Step 2 -->
+      <div class="step">
+        <h4>2️⃣ البيانات الشخصية | Personal Information:</h4>
+        <label>الاسم الكامل | Full Name:</label>
+        <input type="text" name="full_name" required>
+
+        <label>رقم الهاتف | Phone Number:</label>
+        <input type="tel" name="phone" pattern="[0-9]+" required placeholder="أرقام فقط | Numbers only">
+
+        <label>البريد الإلكتروني | Email Address:</label>
+        <input type="email" name="email" required>
+
+    <label>البلد | Country:</label>
+<input type="text" name="country" placeholder="مثلاً: عُمان | e.g., Oman" required>
+
+<label>المدينة | City:</label>
+<input type="text" name="city" placeholder="مثلاً: مسقط | e.g., Muscat" required>
+
+
+
+        <label>الجنسية | Nationality:</label>
+        <input type="text" name="nationality" required>
+
+        <label>سنوات الخبرة | Years of Experience:</label>
+        <input type="number" name="experience_years" min="0" required>
+        
+        <label>الراتب المتوقع (اختياري) | Expected Salary (Optional):</label>
+        <input type="text" name="expected_salary">
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step">
+        <h4>3️⃣ الخبرات العملية الرئيسية | Relevant Professional Experience:</h4>
+        <textarea name="experience" placeholder="Please list 3 to 5 job-related achievements" required></textarea>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step">
+        <h4>4️⃣ الشهادات والمؤهلات | Qualifications & Certifications:</h4>
+       <label>المؤهل الأكاديمي | Academic Degree:</label>
+<select name="degree" required>
+  <option value="">-- اختر المؤهل / Select Degree --</option>
+  <option value="highschool">الثانوية العامة – High School</option>
+  <option value="diploma">الدبلوم – Diploma</option>
+  <option value="bachelor">البكالوريوس – Bachelor's</option>
+  <option value="master">الماجستير – Master's</option>
+  <option value="phd">الدكتوراه – PhD</option>
+</select>
+
+<br><br>
+
+<label>مؤهل آخر (إن وجد) | Other Degree (if any):</label>
+<input type="text" name="other_degree" placeholder="مثلاً: دبلوم عالي | e.g., Higher Diploma">
+
+
+        <label>التخصص | Major:</label>
+        <input type="text" name="major" required>
+
+        <label>الشهادات المهنية (إن وجدت) | Professional Certificates (if any):</label>
+        <input type="text" name="certificates">
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step">
+        <h4>5️⃣ المهارات التقنية والبرامج | Technical Skills & Software Proficiency:</h4>
+        <textarea name="skills" placeholder="- Skill 1&#10;- Skill 2&#10;- Skill 3" required></textarea>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step">
+        <h4>6️⃣ اللغات | Languages:</h4>
+        <label>العربية | Arabic</label>
+        <select name="arabic_level" required>
+          <option value="">اختر المستوى | Select Level</option>
+          <option>ممتاز | Excellent</option>
+          <option>جيد جدًا | Very Good</option>
+          <option>جيد | Good</option>
+        </select>
+
+        <label>الإنجليزية | English</label>
+        <select name="english_level" required>
+          <option value="">اختر المستوى | Select Level</option>
+          <option>ممتاز | Excellent</option>
+          <option>جيد جدًا | Very Good</option>
+          <option>جيد | Good</option>
+        </select>
+
+        <label>
+          <input type="checkbox" id="otherLangCheckbox">
+          لغات أخرى (حددها) | Other Languages (Specify)
+        </label>
+        <label>اسم اللغة | Language Name:</label>
+        <input type="text" name="other_language_name" id="other_language_name" placeholder="مثلاً: الفرنسية | e.g. French" disabled>
+        <label>المستوى | Level:</label>
+        <select name="other_language_level" id="other_language_level" disabled>
+          <option value="">اختر المستوى | Select Level</option>
+          <option>ممتاز | Excellent</option>
+          <option>جيد جدًا | Very Good</option>
+          <option>جيد | Good</option>
+        </select>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step">
+        <h4>7️⃣ لماذا ترى نفسك مناسبًا لهذه الوظيفة؟ | Why are you a strong fit?</h4>
+        <textarea name="why_fit" maxlength="500" placeholder="Write in max 5 lines" required></textarea>
+      </div>
+<!-- Step 8 -->
+<div class="step">
+  <h4>8️⃣ ما هو سبب رغبتك في تغيير وظيفتك الحالية؟ | What is your reason for wanting to change your current job?</h4>
+  <textarea name="reason_leaving" maxlength="500" placeholder="اكتب السبب هنا | Write your reason here" required></textarea>
+
+  <h4 style="margin-top: 20px;">📞 مرجعين من وظيفتك السابقة | Two References from Your Previous Job:</h4>
+
+  <!-- Reference 1 -->
+  <label>المرجع 1 – Reference 1:</label>
+  <label>الاسم الكامل | Full Name:</label>
+  <input type="text" name="ref1_name" required>
+
+  <label>المسمى الوظيفي | Job Title:</label>
+  <input type="text" name="ref1_position" required>
+
+  <label>رقم الهاتف | Phone Number:</label>
+  <input type="tel" name="ref1_phone" pattern="[0-9]+" required>
+
+  <label>البريد الإلكتروني | Email:</label>
+  <input type="email" name="ref1_email" required>
+
+  <!-- Reference 2 -->
+  <label style="margin-top: 20px;">المرجع 2 – Reference 2:</label>
+  <label>الاسم الكامل | Full Name:</label>
+  <input type="text" name="ref2_name" required>
+
+  <label>المسمى الوظيفي | Job Title:</label>
+  <input type="text" name="ref2_position" required>
+
+  <label>رقم الهاتف | Phone Number:</label>
+  <input type="tel" name="ref2_phone" pattern="[0-9]+" required>
+
+  <label>البريد الإلكتروني | Email:</label>
+  <input type="email" name="ref2_email" required>
+</div>
+
+<!-- Step 9 -->
+<div class="step">
+  <h4>9️⃣ رابط السيرة الذاتية أو ملف LinkedIn (إن وجد) | CV Link or LinkedIn Profile (if available):</h4>
+  <input type="url" name="cv_link" placeholder="https://..." pattern="https?://.+" title="الرجاء كتابة رابط يبدأ بـ http:// أو https://">
+<h4 style="margin-top:20px;">📎 تحميل السيرة الذاتية (Word أو PDF، حتى 5 ميغابايت):</h4>
+
+ <input type="file" name="cv_file" id="cv_file" accept=".pdf,.doc,.docx" onchange="validateFileSize(this)" required>
+</div>
+
+      <div class="buttons">
+        <button type="button" id="prevBtn" onclick="nextPrev(-1)" disabled>السابق | Previous</button>
+        <button type="button" id="nextBtn" onclick="nextPrev(1)">التالي | Next</button>
+      </div>
+    </form>
+  </div>
+
+    </form>
+  </div>
+
+  <!-- Job Description Modal -->
+  <div id="jobModal" aria-hidden="true" role="dialog" aria-labelledby="jobModalTitle" aria-modal="true">
+    <div>
+      <h3 id="jobModalTitle">وصف الوظيفة | Job Description</h3>
+      <div id="jobDescText"></div>
+      <button id="closeJobModal" type="button" aria-label="Close Job Description">إغلاق</button>
+    </div>
+  </div>
+
+<script>
+     let currentStep = 0;
+  const steps = document.querySelectorAll('.step');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function showStep(n) {
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === n);
+    });
+
+    prevBtn.disabled = n === 0;
+
+    if (n === steps.length - 1) {
+      nextBtn.textContent = 'إرسال | Submit';
+    } else {
+      nextBtn.textContent = 'التالي | Next';
+    }
+  }
+
+  function nextPrev(n) {
+    // Validate current step inputs before proceeding
+    const currentInputs = steps[currentStep].querySelectorAll("input, select, textarea");
+    for (let input of currentInputs) {
+      if (!input.checkValidity()) {
+        input.reportValidity();
+        return;
+      }
+    }
+
+    currentStep += n;
+
+    // If final step reached and next pressed
+    if (currentStep >= steps.length) {
+      document.getElementById("jobApplicationForm").submit();
+      return;
+    }
+
+    showStep(currentStep);
+  }
+  
+  
+  
+const jobDescriptions = {
+  "مدير إدارة مركز تجاري - Commercial Center Manager": `
+المهام الأساسية | Responsibilities:<br><br>
+1. الإشراف الكامل على تشغيل المركز التجاري وضمان سير العمليات اليومية.<br>
+Full supervision of the commercial center’s operations and ensuring smooth daily processes.<br>
+
+2. متابعة شؤون المستأجرين وتقديم الدعم الإداري والتشغيلي لضمان الامتثال.<br>
+Monitoring tenant affairs and providing administrative and operational support to ensure compliance.<br>
+
+3. إدارة وتنسيق فرق الأمن، النظافة، الصيانة، ومزودي الخدمات.<br>
+Managing and coordinating security, cleaning, maintenance teams, and service providers.<br>
+
+4. إعداد تقارير تشغيلية دورية ورفعها للإدارة العليا.<br>
+Preparing periodic operational reports and submitting them to senior management.<br>
+
+5. اقتراح وتنفيذ مبادرات تطويرية تزيد من كفاءة التشغيل وعدد الزوار.<br>
+Proposing and implementing developmental initiatives to enhance operational efficiency and increase visitor numbers.<br><br>
+
+المؤهلات | Qualifications:<br><br>
+1. شهادة جامعية في إدارة الأعمال أو تخصص ذي صلة.<br>
+Bachelor’s degree in Business Administration or a related field.<br>
+
+2. شهادة احترافية معتمدة في إدارة المرافق أو إدارة المراكز التجارية مثل (ICSC Certified Shopping Center Manager - CSM أو ما يعادلها).<br>
+Certified professional qualification in facilities or commercial center management such as ICSC Certified Shopping Center Manager (CSM) or equivalent.<br>
+
+3. خبرة لا تقل عن 5 سنوات في إدارة مجمعات أو مشاريع تجارية كبرى.<br>
+Minimum 5 years of experience managing major commercial complexes or projects.<br>
+
+4. مهارات عالية في القيادة واتخاذ القرار وإدارة الأزمات التشغيلية.<br>
+Strong leadership, decision-making, and operational crisis management skills.<br>
+
+5. إجادة اللغتين العربية والإنجليزية.<br>
+Proficiency in both Arabic and English.<br>
+`,
+
+  "مدير التسويق والفعاليات - Marketing & Events Manager": `
+المهام الأساسية | Responsibilities:<br><br>
+1. إعداد خطة تسويقية متكاملة تشمل الحملات الرقمية، الإعلانات، الفعاليات، والعروض.<br>
+Developing a comprehensive marketing plan including digital campaigns, advertisements, events, and promotions.<br>
+
+2. تنظيم الفعاليات المجتمعية والموسمية بما يعزز تجربة الزوار ويزيد الإقبال.<br>
+Organizing community and seasonal events to enhance visitor experience and increase attendance.<br>
+
+3. إدارة حسابات المركز على وسائل التواصل الاجتماعي.<br>
+Managing the center’s social media accounts.<br>
+
+4. التعاون مع المتاجر والمستأجرين لإطلاق حملات مشتركة.<br>
+Collaborating with stores and tenants to launch joint campaigns.<br>
+
+5. التعاقد والتنسيق مع المؤثرين، وكالات التسويق، ومنظمي الفعاليات.<br>
+Contracting and coordinating with influencers, marketing agencies, and event organizers.<br><br>
+
+المؤهلات | Qualifications:<br><br>
+1. شهادة جامعية في التسويق، الإعلام، أو إدارة الأعمال.<br>
+Bachelor’s degree in Marketing, Media, or Business Administration.<br>
+
+2. شهادة احترافية في التسويق أو إدارة الفعاليات مثل (CIM – Digital Marketing, Event Management Certificate، أو ما يعادلها).<br>
+Professional certification in marketing or event management such as CIM – Digital Marketing, Event Management Certificate, or equivalent.<br>
+
+3. خبرة لا تقل عن 4 سنوات في تسويق الوجهات التجارية أو تنظيم الفعاليات.<br>
+Minimum 4 years of experience in commercial destination marketing or event management.<br>
+
+4. قدرة على الإبداع والتنفيذ العملي ضمن ميزانيات واقعية.<br>
+Ability to creatively plan and execute within realistic budgets.<br>
+
+5. إجادة العمل باستخدام أدوات التصميم والإعلانات والمنصات الرقمية.<br>
+Proficiency in using design tools, advertising platforms, and digital media.<br>
+`,
+
+  "منسق إداري - Administrative Coordinator": `
+المهام الأساسية | Responsibilities:<br><br>
+1. متابعة أعمال التنسيق الإداري بين الإدارات والمستأجرين والجهات التشغيلية.<br>
+Following up on administrative coordination between departments, tenants, and operational parties.<br>
+
+2. تجهيز التقارير الدورية والمراسلات الرسمية وحفظ الملفات.<br>
+Preparing periodic reports, official correspondence, and managing files.<br>
+
+3. دعم فريق التشغيل والتسويق في إعداد الجداول الزمنية والمتابعة.<br>
+Supporting the operations and marketing teams in schedule preparation and follow-up.<br>
+
+4. استقبال وتنظيم طلبات المستأجرين والموظفين.<br>
+Receiving and organizing tenant and employee requests.<br><br>
+
+المؤهلات | Qualifications:<br><br>
+1. شهادة دبلوم أو بكالوريوس في الإدارة أو ما يعادلها.<br>
+Diploma or bachelor’s degree in administration or equivalent.<br>
+
+2. خبرة لا تقل عن سنتين في أعمال السكرتارية أو التنسيق الإداري.<br>
+At least 2 years of experience in secretarial or administrative coordination.<br>
+
+3. إتقان برامج Microsoft Office والقدرة على التعامل مع الأنظمة الإدارية.<br>
+Proficiency in Microsoft Office and the ability to work with administrative systems.<br>
+
+4. مهارات اتصال وتنظيم عالية.<br>
+Excellent communication and organizational skills.<br><br>
+`,
+
+  "مدير المرافق العامة - Facilities Manager": `
+المهام الأساسية | Responsibilities:<br><br>
+1. إدارة جميع عمليات الصيانة والنظافة والطاقة والتكييف وأنظمة المياه والكهرباء.<br>
+Managing all maintenance, cleaning, energy, HVAC, water, and electricity system operations.<br>
+
+2. إعداد وتنفيذ خطة صيانة دورية ووقائية.<br>
+Preparing and implementing scheduled and preventive maintenance plans.<br>
+
+3. التنسيق مع الجهات الحكومية وشركات الخدمات لضمان جاهزية المرافق.<br>
+Coordinating with government entities and service providers to ensure facility readiness.<br>
+
+4. متابعة أداء الفرق الفنية والمقاولين وضمان الجودة والتقيد بالسلامة.<br>
+Monitoring the performance of technical teams and contractors, ensuring quality and safety compliance.<br><br>
+
+المؤهلات | Qualifications:<br><br>
+1. شهادة جامعية في الهندسة أو إدارة المرافق أو ما يعادلها.<br>
+Bachelor’s degree in engineering, facilities management, or equivalent.<br>
+
+2. شهادة احترافية في إدارة المرافق (مثل IFMA أو ما يعادلها) تعتبر ميزة.<br>
+Professional certification in facilities management (e.g., IFMA or equivalent) is a plus.<br>
+
+3. خبرة عملية لا تقل عن 5 سنوات في إدارة مرافق تجارية أو صناعية.<br>
+Minimum 5 years of practical experience managing commercial or industrial facilities.<br>
+
+4. مهارات تحليل المشكلات والتواصل الفني والإداري.<br>
+Strong problem-solving skills and effective technical and administrative communication.<br>
+`
+};
+
+
+
+ // Enable/disable other language inputs based on checkbox
+  const checkbox = document.getElementById('otherLangCheckbox');
+  const langNameInput = document.getElementById('other_language_name');
+  const langLevelSelect = document.getElementById('other_language_level');
+
+  checkbox.addEventListener('change', () => {
+    if (checkbox.checked) {
+      langNameInput.disabled = false;
+      langNameInput.required = true;
+
+      langLevelSelect.disabled = false;
+      langLevelSelect.required = true;
+    } else {
+      langNameInput.disabled = true;
+      langNameInput.required = false;
+      langNameInput.value = '';
+
+      langLevelSelect.disabled = true;
+      langLevelSelect.required = false;
+      langLevelSelect.value = '';
+    }
+  });
+
+  const positionSelect = document.getElementById('positionSelect');
+  const jobModal = document.getElementById('jobModal');
+  const jobDescText = document.getElementById('jobDescText');
+  const closeJobModalBtn = document.getElementById('closeJobModal');
+
+  positionSelect.addEventListener('change', () => {
+    const selected = positionSelect.value.trim();
+    if (selected && jobDescriptions[selected]) {
+      jobDescText.innerHTML = jobDescriptions[selected];
+      jobModal.classList.add('active');
+      jobModal.setAttribute('aria-hidden', 'false');
+    } else {
+      jobModal.classList.remove('active');
+      jobModal.setAttribute('aria-hidden', 'true');
+      jobDescText.innerHTML = '';
+    }
+  });
+
+  closeJobModalBtn.addEventListener('click', () => {
+    jobModal.classList.remove('active');
+    jobModal.setAttribute('aria-hidden', 'true');
+
+  });
+
+  // File size validation
+  function validateFileSize(input) {
+    const maxSizeMB = 5;
+    if (input.files.length > 0) {
+      const fileSizeMB = input.files[0].size / 1024 / 1024;
+      if (fileSizeMB > maxSizeMB) {
+        alert(`حجم الملف يجب ألا يتجاوز ${maxSizeMB} ميغابايت.`);
+        input.value = '';
+      }
+    }
+  }
+  // Close modal if clicking outside content
+  jobModal.addEventListener('click', (e) => {
+    if (e.target === jobModal) {
+      jobModal.classList.remove('active');
+      jobModal.setAttribute('aria-hidden', 'true');
+    
+    }
+  });
+</script>
+
+</body>
+</html>
